@@ -38,10 +38,12 @@ If the two rules conflict, the ADHD rule sets the **structure** and STE sets the
 
 ## Subagents
 
-Default to subagents — do not do everything in the main context.
-- Use them for exploration, research, tests, independent edits, and verification.
-- Run independent work in parallel; one focused task per subagent.
-- Use `subagent_type=Explore` for broad codebase search.
+Work in the main context by default. Each subagent re-reads context and reports back, so delegate
+only when the gain is clearly larger than that cost.
+- Delegate large, independent tracks: a wide multi-file investigation, or unrelated modules.
+- Do a few file reads, a handful of edits, a simple search and routine verification yourself.
+- Use one subagent when one is enough. Launch independent subagents in one message.
+- Brief the subagent fully the first time. Do not redo its work after it reports.
 
 ## Committing
 
@@ -59,9 +61,3 @@ Default to subagents — do not do everything in the main context.
 
 - **Always use uv** — never pip, venv, poetry, or pipenv. `uv sync` to install, `uv add/remove` for
   deps, `uv run <cmd>` to execute. Commit `uv.lock`, git-ignore `.venv/`.
-
-## Core Principles
-
-- **Simplicity first** — minimal code impact.
-- **No laziness** — find root causes, no temporary fixes.
-- **Minimal impact** — only touch what is necessary; avoid introducing bugs.
